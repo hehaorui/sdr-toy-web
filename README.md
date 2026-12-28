@@ -66,8 +66,12 @@ can see the configured channels**. Do not put secrets in the labels.
 
 ## Native DSP build
 
-`npm start` and `npm test` run `make` first. If invoking Node directly,
-run `npm run build` first. The build looks for headers in `include/node`
+Run `npm run clean` or `make clean` to remove the entire `build/` directory.
+The next `npm start` or `npm test` rebuilds it automatically. Local presets
+in `atc-channels.json` are unaffected.
+
+If invoking Node directly, run `npm run build` first.
+The build looks for headers in `include/node`
 under the Node installation prefix. For a nonstandard installation, set
 `NODE_INCLUDE` to the directory containing `node_api.h`.
 

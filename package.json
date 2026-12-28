@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "build": "make",
+    "clean": "make clean",
     "prestart": "make",
     "start": "node server.js",
     "pretest": "make",

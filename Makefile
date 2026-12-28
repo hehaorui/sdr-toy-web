@@ -3,8 +3,11 @@ arch := $(shell node -p process.arch)
 NODE_INCLUDE ?= $(shell node -p "require('path').resolve(process.execPath, '../../include/node')")
 target := build/airband-$(platform)-$(arch).node
 
-.PHONY: all
+.PHONY: all clean
 all: $(target)
+
+clean:
+	rm -rf build
 
 ifeq ($(platform),linux)
 all: build/usb-reset
