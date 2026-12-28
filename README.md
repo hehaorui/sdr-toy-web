@@ -3,6 +3,18 @@
 Stream live air traffic control (ATC) and FM radio from one RTL-SDR
 dongle to a browser on your local network.
 
+## Disclaimer
+
+This project was primarily developed using generative AI. Its source code, documentation, and functionality may contain errors, inaccuracies, security vulnerabilities, or unintended behavior.
+
+This project is provided "AS IS", without warranties of any kind, express or implied. Users are solely responsible for reviewing, testing, and validating the software before use.
+
+Users are responsible for ensuring that their use of this project complies with all applicable local laws and regulations in their respective jurisdictions.
+
+By using this project, users assume all associated risks and responsibilities. To the fullest extent permitted by applicable law, the authors, contributors, and maintainers shall not be liable for any damages, losses, legal consequences, or other liabilities arising from the use or misuse of this project.
+
+Use at your own risk.
+
 ## Requirements
 
 - `rtl_fm`, `rtl_power` and, for dual ATC, `rtl_sdr` (from `rtl-sdr`)
