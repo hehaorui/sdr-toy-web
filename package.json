@@ -1,0 +1,13 @@
+{
+  "name": "rtl-sdr-radio-web",
+  "version": "1.0.0",
+  "description": "Live ATC and FM radio website driven by a local RTL-SDR dongle",
+  "private": true,
+  "scripts": {
+    "build": "make",
+    "prestart": "make",
+    "start": "node server.js",
+    "pretest": "make",
+    "test": "node --test"
+  }
+}

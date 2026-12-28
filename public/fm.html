@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c18">
+  <title>FM Radio — Live RTL-SDR</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+            <path d="M8.5 8.5a5 5 0 0 0 0 7"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M5.5 5.5a9.2 9.2 0 0 0 0 13"/>
+            <path d="M18.5 5.5a9.2 9.2 0 0 1 0 13"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>FM Radio</h1>
+          <p>Live from your RTL-SDR</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Radio modes">
+        <a class="nav-tab" href="/atc">ATC</a>
+        <a class="nav-tab active" href="/fm" aria-current="page">FM Radio</a>
+      </nav>
+      <div id="statusPill" class="status-pill" data-state="idle" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Idle</span>
+      </div>
+    </header>
+
+    <div id="listenBanner" class="banner listen" hidden>
+      <span>Your browser blocked autoplay. Tap to start listening.</span>
+      <button id="listenBtn" type="button" class="btn small accent">Listen</button>
+    </div>
+    <div id="otherBanner" class="banner info" hidden></div>
+    <div id="errorBanner" class="banner error" role="alert" hidden></div>
+
+    <main class="layout">
+      <section class="card tuner" aria-labelledby="tunerHeading">
+        <h2 id="tunerHeading" class="sr-only">Tuner</h2>
+
+        <div class="readout">
+          <div class="freq-display">
+            <span id="freqValue" class="freq-value">93.8</span>
+            <span class="freq-unit">MHz</span>
+          </div>
+          <div id="signalInfo" class="freq-meta" aria-live="polite"></div>
+        </div>
+
+        <div class="transport">
+          <button id="tuneDown" class="btn step" type="button" aria-label="Tune down 0.1 MHz" title="Tune down 0.1 MHz">−0.1</button>
+          <button id="playBtn" class="btn play" type="button" aria-label="Play radio">
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+            <svg class="icon icon-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
+            <span id="playLabel">Play</span>
+          </button>
+          <button id="tuneUp" class="btn step" type="button" aria-label="Tune up 0.1 MHz" title="Tune up 0.1 MHz">+0.1</button>
+        </div>
+
+        <div class="volume">
+          <button id="muteBtn" class="icon-btn" type="button" aria-label="Mute" aria-pressed="false">
+            <svg class="icon icon-volume" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4Z"/>
+              <path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7"/>
+              <path class="wave" d="M19 6a8.5 8.5 0 0 1 0 12"/>
+              <path class="mute-slash" d="M4.5 4.5l15 15"/>
+            </svg>
+          </button>
+          <input id="volume" class="volume-slider" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+          <span id="volumeLabel" class="volume-label">80%</span>
+        </div>
+
+        <div class="band">
+          <div id="bandPins" class="band-pins" aria-label="Scanned station markers"></div>
+          <input id="bandSlider" class="band-slider" type="range" min="87.5" max="108" step="0.1" value="93.8" aria-label="FM tuning dial">
+          <div class="band-scale" aria-hidden="true">
+            <span style="left:2.44%">88</span>
+            <span style="left:21.95%">92</span>
+            <span style="left:41.46%">96</span>
+            <span style="left:60.98%">100</span>
+            <span style="left:80.49%">104</span>
+            <span style="left:100%">108</span>
+          </div>
+        </div>
+
+        <form id="manualForm" class="manual" novalidate>
+          <label for="manualInput">Tune manually</label>
+          <div class="manual-row">
+            <div class="input-wrap">
+              <input id="manualInput" name="frequency" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 93.8" aria-describedby="manualError">
+              <span class="input-unit">MHz</span>
+            </div>
+            <button class="btn secondary" type="submit">Tune</button>
+          </div>
+          <p id="manualError" class="field-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <aside class="card stations" aria-labelledby="stationsHeading">
+        <div class="stations-head">
+          <div>
+            <h2 id="stationsHeading">Stations</h2>
+            <p id="scanMeta" class="sub">Scan the FM dial</p>
+          </div>
+          <button id="scanBtn" class="btn secondary scan-btn" type="button">
+            <span class="scan-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+            </span>
+            <span id="scanLabel">Auto Scan</span>
+          </button>
+        </div>
+        <ul id="stationList" class="station-list"></ul>
+        <p id="emptyStations" class="empty">No stations yet. Run Auto Scan to find active FM channels.</p>
+      </aside>
+    </main>
+  </div>
+
+  <audio id="player" preload="none" playsinline></audio>
+  <script type="module" src="/fm.js"></script>
+</body>
+</html>
