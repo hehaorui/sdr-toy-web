@@ -1,10 +1,10 @@
-# How ATC airband processing works
+# How sdr-toy-web processes ATC airband signals
 
 Imagine a nearby aircraft coming through clearly on the dial. A much
 weaker reply arrives several kilohertz lower. How can you hear both without
 turning up the hiss between calls?
 
-The receiver looks for the transmission, shifts it to the centre, then
+[sdr-toy-web](../README.md) looks for the transmission, shifts it to the centre, then
 decides which parts of the audio to keep and how loudly to play them.
 The diagrams and plots below are illustrations, not recordings.
 

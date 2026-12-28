@@ -1,7 +1,7 @@
-# ATC + FM Radio — RTL-SDR
+# sdr-toy-web
 
-A local web radio that streams live airband ATC and FM broadcast audio
-from a single RTL-SDR dongle to any browser on your network.
+Stream live air traffic control (ATC) and FM radio from one RTL-SDR
+dongle to a browser on your local network.
 
 ## Requirements
 
@@ -11,6 +11,8 @@ from a single RTL-SDR dongle to any browser on your network.
   compiler (GCC or Clang). There are no npm package dependencies.
 
 ## Run
+
+Start the server from the `sdr-toy-web` directory:
 
 ```bash
 npm start
