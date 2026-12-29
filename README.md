@@ -1,5 +1,7 @@
 # sdr-toy-web
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 Stream live air traffic control (ATC) and FM radio from one RTL-SDR
 dongle to a browser on your local network.
 
@@ -255,3 +257,9 @@ position. Restart the server after changing the gain.
 ```bash
 npm test
 ```
+
+## License
+
+sdr-toy-web is available under the [MIT + No Capture License (MITNC-1.1)](LICENSE).
+This is a source-available license, not the standard MIT License. See
+Section 2 for the exclusions and restrictions.

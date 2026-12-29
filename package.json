@@ -2,6 +2,7 @@
   "name": "rtl-sdr-radio-web",
   "version": "1.0.0",
   "description": "Live ATC and FM radio website driven by a local RTL-SDR dongle",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "scripts": {
     "build": "make",
