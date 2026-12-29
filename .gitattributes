@@ -1,1 +1,2 @@
 docs/figures/*.svg filter=lfs diff=lfs merge=lfs -text
+/antenna.jpg filter=lfs diff=lfs merge=lfs -text

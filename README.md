@@ -206,6 +206,10 @@ back to the ordinary `/stream` MP3 URL, which may start more slowly.
 Start at low playback volume. A continuous broadcast, if available, can
 help you compare antenna positions before trying intermittent calls.
 
+The test setup used a dipole antenna mounted vertically on a window.
+
+<a href="antenna.jpg"><img src="antenna.jpg" width="180" alt="Two telescopic antenna rods extending up and down from a suction cup on the window"></a>
+
 The tuner stays at 49.6 dB with the existing 2 ppm correction. On the test
 dongle `rtl_fm -F 9` samples at 1.536 MS/s and decimates 32:1 to 48 kHz
 complex IQ. A carrier at ±10 kHz still has room for both 3.4 kHz speech
